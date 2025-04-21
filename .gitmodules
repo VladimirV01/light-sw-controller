@@ -1,0 +1,3 @@
+[submodule "personal-kicad-library"]
+	path = personal-kicad-library
+	url = https://vladimir:4cf799d90a6116360f2e19ddac71779930f9e6d6@git.smart-bunker.com/vladimir/personal-kicad-library.git
