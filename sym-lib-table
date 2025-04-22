@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "TS35-6-15-BK-260-JSMT-TR")(type "KiCad")(uri "${KIPRJMOD}/personal-kicad-library/components/extern/symbols/TS35-6-15-BK-260-JSMT-TR.kicad_sym")(options "")(descr ""))
+)
