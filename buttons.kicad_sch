@@ -3486,7 +3486,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 231.14 143.8274 90)
 			(effects
 				(font
@@ -4152,7 +4152,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 187.96 143.8274 90)
 			(effects
 				(font
@@ -4866,7 +4866,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 137.16 143.8274 90)
 			(effects
 				(font

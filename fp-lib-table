@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "TS35-6-15-BK-260-JSMT-TR")(type "KiCad")(uri "${KIPRJMOD}/personal-kicad-library/components/extern/footprints/TS35-6-15-BK-260-JSMT-TR.pretty")(options "")(descr ""))
   (lib (name "IRLML2502")(type "KiCad")(uri "${KIPRJMOD}/personal-kicad-library/components/extern/footprints/IRLML2502.pretty")(options "")(descr ""))
+  (lib (name "Tactile_Switch_4x3x2")(type "KiCad")(uri "${KIPRJMOD}/personal-kicad-library/components/extern/footprints/Tactile_Switch_4x3x2.pretty")(options "")(descr ""))
 )
