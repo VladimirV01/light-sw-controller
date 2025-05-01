@@ -37,7 +37,27 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 97.79) (xy 118.11 97.79)
+			(xy 97.79 100.33) (xy 118.11 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3884d8c7-5be2-4651-a2a3-0d573c2d1343")
+	)
+	(wire
+		(pts
+			(xy 97.79 95.25) (xy 118.11 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bbd6895-45de-475b-bd67-c80c0784e44c")
+	)
+	(wire
+		(pts
+			(xy 97.79 104.14) (xy 118.11 104.14)
 		)
 		(stroke
 			(width 0)
@@ -127,16 +147,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 95.25) (xy 118.11 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c53f72f4-5ff2-45f0-adae-10963e4f9cdb")
-	)
-	(wire
-		(pts
 			(xy 137.16 104.14) (xy 156.21 104.14)
 		)
 		(stroke
@@ -154,6 +164,16 @@
 			(type default)
 		)
 		(uuid "d0415376-d195-416e-870f-c879741a51eb")
+	)
+	(wire
+		(pts
+			(xy 97.79 97.79) (xy 118.11 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0614302-d588-41d0-8d9b-c3b5ea89fdbf")
 	)
 	(wire
 		(pts
@@ -207,7 +227,7 @@
 	)
 	(sheet
 		(at 77.47 82.55)
-		(size 20.32 17.78)
+		(size 20.32 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -231,7 +251,7 @@
 			)
 		)
 		(property "Sheetfile" "buttons.kicad_sch"
-			(at 77.47 100.9146 0)
+			(at 77.47 105.9946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -269,9 +289,9 @@
 				(justify right)
 			)
 		)
-		(pin "BTN LED Control" input
-			(at 97.79 95.25 0)
-			(uuid "bb75aecb-b908-4357-aeaf-378444605dee")
+		(pin "Status LED Control" input
+			(at 97.79 104.14 0)
+			(uuid "0f50f76a-078e-4009-abd9-7cf60bfe9bb8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -279,9 +299,29 @@
 				(justify right)
 			)
 		)
-		(pin "Status LED Control" input
+		(pin "BTN LED 1" input
+			(at 97.79 95.25 0)
+			(uuid "55fc0a5a-16d7-47ff-afbb-a335a85da075")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BTN LED 2" input
 			(at 97.79 97.79 0)
-			(uuid "0f50f76a-078e-4009-abd9-7cf60bfe9bb8")
+			(uuid "5cb9817d-705c-4b95-8aca-3d8f866a49dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BTN LED 3" input
+			(at 97.79 100.33 0)
+			(uuid "2d60dc81-414a-483e-ad85-93c352e80d23")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -404,7 +444,7 @@
 			)
 		)
 		(pin "GPIO19" output
-			(at 118.11 95.25 180)
+			(at 118.11 97.79 180)
 			(uuid "c9ffe63a-a0b1-4359-b5f0-ad4a06e04c71")
 			(effects
 				(font
@@ -504,8 +544,28 @@
 			)
 		)
 		(pin "GPIO32" output
-			(at 118.11 97.79 180)
+			(at 118.11 104.14 180)
 			(uuid "bb4b8a45-89bd-484e-ae45-a4b48f146df1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO13" output
+			(at 118.11 95.25 180)
+			(uuid "c67b456d-28e4-4069-9928-d69076309f33")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO33" output
+			(at 118.11 100.33 180)
+			(uuid "277a86a7-c7be-46fc-9cc5-ff9fcbb8be41")
 			(effects
 				(font
 					(size 1.27 1.27)

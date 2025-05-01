@@ -2316,10 +2316,6 @@
 		(uuid "0f401701-3474-4521-aaf2-b87d45eb78f7")
 	)
 	(no_connect
-		(at 99.06 115.57)
-		(uuid "35ecc1c0-9514-4767-80c5-92e1b423c4f2")
-	)
-	(no_connect
 		(at 68.58 100.33)
 		(uuid "3a1538b3-fc0a-4918-b84f-b78507e47b86")
 	)
@@ -2350,10 +2346,6 @@
 	(no_connect
 		(at 99.06 82.55)
 		(uuid "87eeb247-923a-40f5-9def-02507f6f3db5")
-	)
-	(no_connect
-		(at 99.06 80.01)
-		(uuid "89116a49-e694-44ca-8a35-8edac862bf7e")
 	)
 	(no_connect
 		(at 68.58 67.31)
@@ -2874,6 +2866,17 @@
 		)
 		(uuid "659d7a5f-1d18-40bb-9c45-235335e4af44")
 	)
+	(hierarchical_label "GPIO13"
+		(shape output)
+		(at 99.06 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "684a6c26-30dc-4351-8ad5-cd486e7e7360")
+	)
 	(hierarchical_label "GPIO21"
 		(shape output)
 		(at 99.06 97.79 0)
@@ -2917,6 +2920,17 @@
 			(justify left)
 		)
 		(uuid "a0efcf39-83ae-4a57-ba73-c472ba086f45")
+	)
+	(hierarchical_label "GPIO33"
+		(shape output)
+		(at 99.06 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bb733e20-b277-4180-b76b-be843e781062")
 	)
 	(hierarchical_label "GPIO16"
 		(shape input)

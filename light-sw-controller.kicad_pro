@@ -130,7 +130,7 @@
           ""
         ],
         [
-          "silk_edge_clearance|169324200|64617600|e5938727-ee3a-4304-8df8-7f25cafd4cd0|e5f87293-6e04-4298-a5c8-7bc04b9343e1",
+          "silk_edge_clearance|169324200|64617600|68fda4b8-7b15-4c9f-b2a1-45e10c7a735d|e5f87293-6e04-4298-a5c8-7bc04b9343e1",
           ""
         ],
         [
@@ -139,10 +139,6 @@
         ],
         [
           "starved_thermal|142392400|93312800|634c2288-537a-4cf1-bfe5-2b3e2f03df48|09d0af8b-aea2-4531-b5ff-aa1d77dfee11|B.Cu",
-          ""
-        ],
-        [
-          "starved_thermal|176060500|121615200|634c2288-537a-4cf1-bfe5-2b3e2f03df48|38030627-fbc9-40a6-adb1-18117aa5bed0|F.Cu",
           ""
         ]
       ],
