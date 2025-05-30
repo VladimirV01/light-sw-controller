@@ -2061,7 +2061,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 210.82 62.5474 90)
 			(effects
 				(font
@@ -2533,7 +2533,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 110.49 62.5474 90)
 			(effects
 				(font
@@ -2823,7 +2823,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Blue LED"
+		(property "Value" "RED LED"
 			(at 163.83 62.5474 90)
 			(effects
 				(font
@@ -3244,7 +3244,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "RED LED"
+		(property "Value" "BLUE LED"
 			(at 222.25 128.5874 90)
 			(effects
 				(font
@@ -4042,7 +4042,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "RED LED"
+		(property "Value" "BLUE LED"
 			(at 179.07 128.5874 90)
 			(effects
 				(font
@@ -4543,7 +4543,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "RED LED"
+		(property "Value" "BLUE LED"
 			(at 128.27 128.5874 90)
 			(effects
 				(font
