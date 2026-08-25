@@ -1,0 +1,135 @@
+---
+defaults:
+  id: '1'
+  btn_led_brightness: '0.8'
+binary_sensor:
+  - platform: gpio
+    id: binary_switch${id}
+    pin:
+        number: ${btn${id}_gpio}
+        inverted: True
+        mode: INPUT_PULLUP
+    on_press: 
+      then:
+        if:
+          condition:
+            not:
+              - api.connected:
+          then:
+            # HA not connected - toggle relay (and LED will follow)
+            - switch.toggle: relay${id}
+            - logger.log: "HA disconnected. Toggling relay (hard power control)."
+          else:
+            # HA connected - ensure relay is ON, then control smart bulb
+            if:
+              condition: 
+                - switch.is_off: relay${id}
+              then:
+                # Relay is OFF - turn it ON to power the smart bulb
+                - switch.turn_on: relay${id}
+                - logger.log: "Relay ${id} is OFF. Turning ON to power smart bulb."
+              else:
+                # Relay is ON - just toggle the smart bulb via HA
+                - homeassistant.action:
+                    action: light.toggle
+                    data:
+                      entity_id: light.${ha_light_entity${id}}
+                - logger.log: "Relay ${id} is ON. Toggling smart bulb via HA."
+    on_click:
+      # Option to switch the relay manually.
+      - min_length: 
+          seconds: 4
+        max_length: 
+          seconds: 6
+        then:
+          - logger.log: "Hold for 5s. Turnin off relay ${id}."
+          - switch.turn_off: relay${id}
+
+  - platform: homeassistant
+    id: ha_state_light${id}
+    entity_id: light.${ha_light_entity${id}}
+    internal: True
+    on_state: 
+      then:
+        - if:
+            condition:
+              api.connected:
+            then:
+              - if:
+                  condition:
+                    binary_sensor.is_on: ha_state_light${id}
+                  then:
+                    - light.turn_on:
+                        id: led_btn${id}
+                        brightness: ${btn_led_brightness}
+                  else:
+                    - light.turn_off: led_btn${id}
+
+switch:
+  - platform: gpio
+    pin: ${relay${id}_gpio}
+    id: relay${id}
+    name: "Relay ${id}"
+    restore_mode: ALWAYS_OFF
+    on_turn_on: 
+      then:
+        # Update LED when relay turns on (only when HA disconnected)
+        - if:
+            condition:
+              not:
+                - api.connected:
+            then:
+              - light.turn_on:
+                  id: led_btn${id}
+                  brightness: ${btn_led_brightness}
+    on_turn_off:
+      then:
+        # Update LED when relay turns off (only when HA disconnected)
+        - if:
+            condition:
+              not:
+                - api.connected:
+            then:
+              - light.turn_off: led_btn${id}
+
+output:
+  - platform: ledc
+    pin: ${btn${id}_led}
+    id: led_output${id}
+
+light:
+  - platform: monochromatic
+    output: led_output${id}
+    internal: True
+    name: "BTN${id} LED"
+    id: led_btn${id}
+    default_transition_length: 0.5s
+
+# Add interval to sync LED state when connection status changes
+interval:
+  - interval: 3s
+    then:
+      - if:
+          condition:
+            api.connected:
+          then:
+            # HA connected - sync LED with smart bulb state
+            - if:
+                condition:
+                  binary_sensor.is_on: ha_state_light${id}
+                then:
+                  - if:
+                      condition:
+                        not:
+                          light.is_on: led_btn${id}
+                      then:
+                        - light.turn_on:
+                            id: led_btn${id}
+                            brightness: ${btn_led_brightness}
+                else:
+                  - if:
+                      condition:
+                        light.is_on: led_btn${id}
+                      then:
+                        - light.turn_off:
+                            id: led_btn${id}

@@ -1,0 +1,81 @@
+---
+defaults:
+  update_interval: '30s'
+
+esphome:
+  name: ${device}
+  friendly_name: ${name}
+
+#  Think about adding one more wifi network for backup
+wifi:
+  min_auth_mode: WPA2
+  networks:
+    - ssid: !secret iot_network_ssid
+      password: !secret iot_network_password
+  ap:
+    ssid: "AP ${name}"
+    password: !secret wifi_ap_password
+
+captive_portal:
+
+web_server:
+  auth:
+    username: admin
+    password: !secret web_password
+  local: true
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+logger:
+
+sensor:
+  - platform: wifi_signal
+    name: ${name} WiFi Signal
+    update_interval: ${update_interval}
+    device_class: signal_strength
+
+  - platform: uptime
+    name: ${name} Uptime
+    unit_of_measurement: h
+    filters:
+    - lambda: return int((x + 1800.0) / 3600.0);
+
+button:
+  - platform: restart
+    name: Restart
+    id: restart_btn
+    icon: "mdi:restart"
+    entity_category: diagnostic
+
+  - platform: safe_mode
+    name: Safe Mode
+    id: safe_mode_btn
+    icon: "mdi:safe"
+    entity_category: diagnostic
+
+binary_sensor:
+  - platform: status
+    name: ${name} Status
+
+text_sensor:
+  - platform: version
+    name: ${name} ESPHome Version
+  - platform: wifi_info
+    ip_address:
+        name: ${name} IP Address
+        icon: "mdi:ip-outline"
+    ssid:
+        name: ${name} SSID
+        icon: "mdi:wifi-settings"
+    bssid:
+        name: ${name} BSSID
+        icon: "mdi:wifi-settings"
+    mac_address:
+        name: "MAC"
+        icon: "mdi:network-outline"
+    scan_results:
+        name: "Wifi Scan"
+        icon: "mdi:wifi-refresh"
+        disabled_by_default: true

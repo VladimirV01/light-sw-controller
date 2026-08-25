@@ -1,0 +1,22 @@
+binary_sensor:
+  - platform: homeassistant
+    id: sleep_mode_sensor
+    entity_id: "${sleep_mode_entity}"
+    internal: true
+    on_state:
+      then:
+        - if:
+            condition:
+              binary_sensor.is_on: sleep_mode_sensor
+            then:
+              - light.turn_on:
+                  id: status_led
+                  brightness: 1%
+                  effect: "None"
+              - logger.log: "Sleep mode ON - Status LED at minimum brightness"
+            else:
+              - light.turn_on:
+                  id: status_led
+                  brightness: !lambda "return id(status_led_brightness);"
+                  effect: "None"
+              - logger.log: "Sleep mode OFF - Status LED restored"

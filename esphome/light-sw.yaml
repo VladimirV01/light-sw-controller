@@ -1,0 +1,92 @@
+---
+substitutions: 
+  device: light-switch
+  name: "Light Switch"
+  location: bedroom
+
+  # Relays outputs
+  relay1_gpio: "GPIO25"
+  relay2_gpio: "GPIO26"
+  relay3_gpio: "GPIO27"
+
+  # Presence sensor pings
+  LD_rx: "GPIO21"
+  LD_tx: "GPIO22"
+  LD_out: "GPIO23"
+
+  # Button LEDs
+  btn1_led: "GPIO13"
+  btn2_led: "GPIO19"
+  btn3_led: "GPIO33"
+
+  # Status LED
+  status_led_pin: "GPIO32"
+
+  # Buttons inputs
+  btn1_gpio: "GPIO16"
+  btn2_gpio: "GPIO17"
+  btn3_gpio: "GPIO18"
+
+  # This is needed if you have a smart light bulb connected to the channel
+  ha_light_entity1: "bedroom_light_bulb_1" 
+  ha_light_entity3: "bedroom_light_bulb_2"
+
+  # This is needed if you want sleep mode, meaning the status leds will be dimmed almost completely
+  sleep_mode_entity: "input_boolean.sleep_mode" 
+
+esphome:
+  project:
+    name: "production.light-swith"
+    version: "1.2"
+
+esp32:
+  board: esp32dev
+
+api:
+  encryption:
+    key: <REMOVED>
+
+packages:
+  common:  !include common/common.yaml
+  channel1: !include 
+    file: channel.yaml
+    vars:
+      id: 1
+  channel3: !include
+    file: channel.yaml
+    vars:
+      id: 3
+  status_led: !include
+    file: custom_status_led.yaml
+  status_led_sleep: !include
+    file: custom_status_led_sleep_mode.yaml
+    # Needs a sleep_mode_entity substitution pointing to HASS entity
+
+uart:
+  tx_pin: ${LD_rx}
+  rx_pin: ${LD_tx}
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: Presence
+
+  - id: !extend binary_switch3
+    #  Extend the button NR3 to add device reboot on 10s-15s hold action
+    on_click:
+      - min_length: 
+          seconds: 10
+        max_length: 
+          seconds: 15
+        then:
+          - logger.log: "Hold for 10s. Restarting the device."
+          - button.press: restart_btn
+
+bluetooth_proxy:
+  active: true
+  connection_slots: 3
